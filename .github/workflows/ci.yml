@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Verify exports
+        run: |
+          node -e "
+            const pkg = require('./dist/index.js');
+            const expected = ['createConfig', 'compareScreenshots', 'generateClaudePrompt', 'waitForPageReady'];
+            for (const exp of expected) {
+              if (!pkg[exp]) throw new Error('Missing export: ' + exp);
+            }
+            console.log('All exports verified');
+          "
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          registry-url: 'https://registry.npmjs.org'
+
+      - run: npm ci
+      - run: npm run build
+
+      - name: Publish to npm
+        run: npm publish --access public || echo "Version already published or npm token not configured"
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

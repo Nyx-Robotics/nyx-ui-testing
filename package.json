@@ -1,0 +1,54 @@
+{
+  "name": "@nyx-robotics/ui-testing",
+  "version": "1.0.0",
+  "description": "Reusable UI testing framework with Playwright, visual regression, and Claude AI analysis",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "nyx-test-init": "./dist/bin/nyx-test-init.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "test": "playwright test",
+    "lint": "eslint src/",
+    "prepublishOnly": "npm run build"
+  },
+  "files": [
+    "dist",
+    "templates",
+    "docs"
+  ],
+  "peerDependencies": {
+    "@playwright/test": ">=1.40.0"
+  },
+  "dependencies": {
+    "chalk": "^4.1.2",
+    "commander": "^11.1.0",
+    "pixelmatch": "^5.3.0",
+    "pngjs": "^7.0.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.40.0",
+    "@types/node": "^20.10.0",
+    "@types/pixelmatch": "^5.2.6",
+    "@types/pngjs": "^6.0.5",
+    "typescript": "^5.3.0"
+  },
+  "keywords": [
+    "playwright",
+    "testing",
+    "visual-regression",
+    "claude",
+    "ai",
+    "e2e",
+    "automation"
+  ],
+  "author": "Nyx Robotics",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Nyx-Robotics/nyx-ui-testing"
+  },
+  "homepage": "https://github.com/Nyx-Robotics/nyx-ui-testing#readme"
+}

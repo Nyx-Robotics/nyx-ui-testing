@@ -1,0 +1,24 @@
+# Source files (dist is published)
+src/
+
+# Tests
+tests/
+
+# CI/CD
+.github/
+
+# Config files
+tsconfig.json
+.gitignore
+.eslintrc*
+.prettierrc*
+
+# Development
+*.log
+coverage/
+test-results/
+playwright-report/
+
+# IDE
+.idea/
+.vscode/
